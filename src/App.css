@@ -1,38 +1,113 @@
+/* 🌌 Global App Styling */
 .App {
   text-align: center;
+  font-family: "Poppins", sans-serif;
+  background-color: #050510;
+  color: #ffffff;
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.6s ease, color 0.6s ease;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ===== ADVANCED PAGE TRANSITION ===== */
+.page-transition {
+  opacity: 0;
+  transform: translateY(40px) scale(0.96);
+  animation: fadeScaleIn 1s ease-out forwards;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+@keyframes fadeScaleIn {
+  0% {
+    opacity: 0;
+    transform: translateY(40px) scale(0.96);
+    filter: blur(6px);
+  }
+  50% {
+    opacity: 0.7;
+    transform: translateY(15px) scale(0.99);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+/* ===== SMOOTH SCROLL ===== */
+html {
+  scroll-behavior: smooth;
 }
 
-.App-link {
-  color: #61dafb;
+/* ===== GLOWING SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 8px;
 }
 
-@keyframes App-logo-spin {
+::-webkit-scrollbar-track {
+  background: rgba(5, 10, 20, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #00bfff, #00ffff);
+  border-radius: 10px;
+  box-shadow: 0 0 12px #00ffff;
+  transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #00ffff, #00bfff);
+}
+
+/* ===== FADE-IN UTILITY CLASS ===== */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1.2s ease-in forwards;
+}
+
+@keyframes fadeIn {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(30px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== GLOBAL BUTTON STYLE ===== */
+button {
+  font-family: inherit;
+  transition: all 0.3s ease;
+}
+
+button:focus {
+  outline: none;
+  box-shadow: 0 0 10px #00ffff;
+}
+
+/* ===== LINK HOVER EFFECTS ===== */
+a {
+  color: #00bfff;
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+a:hover {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+/* ===== GLOBAL SELECTION COLOR ===== */
+::selection {
+  background: #00ffff;
+  color: #000;
+}
+
+/* ===== MOBILE OPTIMIZATION ===== */
+@media (max-width: 768px) {
+  .App {
+    font-size: 0.95rem;
   }
 }

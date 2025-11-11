@@ -1,0 +1,201 @@
+/* 🌌 NAVBAR BASE */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  background: rgba(10, 10, 20, 0.9);
+  box-shadow: 0 0 15px rgba(0, 191, 255, 0.3);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  z-index: 9999;
+  backdrop-filter: blur(10px);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+/* ✨ Scroll Glow */
+.navbar.scrolled {
+  background: rgba(10, 10, 25, 0.95);
+  box-shadow: 0 0 25px rgba(0, 255, 255, 0.4);
+}
+
+/* LOGO */
+.logo a {
+  color: #00bfff;
+  text-decoration: none;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-shadow: 0 0 12px #00bfff;
+  transition: color 0.3s ease, transform 0.3s ease;
+  white-space: nowrap;
+}
+
+.logo a:hover {
+  color: #00ffff;
+  transform: scale(1.05);
+}
+
+/* LINKS */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: nowrap;
+}
+
+.nav-links a {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  white-space: nowrap;
+}
+
+.nav-links a:hover {
+  color: #00bfff;
+  text-shadow: 0 0 8px #00bfff;
+}
+
+/* ACTIVE LINK */
+.active-link {
+  color: #00ffff;
+  text-shadow: 0 0 10px #00ffff;
+}
+
+/* USER INFO */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 191, 255, 0.3);
+  flex-shrink: 0;
+}
+
+.user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid #00bfff;
+  box-shadow: 0 0 10px #00bfff;
+}
+
+.user-name {
+  color: #00eaff;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* 🚪 LOGOUT BUTTON */
+.logout-btn {
+  background: linear-gradient(90deg, #00bfff, #00ffff);
+  border: none;
+  border-radius: 6px;
+  padding: 5px 12px;
+  cursor: pointer;
+  color: #000;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  margin-left: 5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.logout-btn:hover {
+  box-shadow: 0 0 12px #00ffff;
+  transform: scale(1.05);
+}
+/* Resume link styled same as other nav links */
+.resume-btn {
+  color: #e0e0e0;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1rem; /* match others */
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  position: relative;
+  white-space: nowrap;
+  display: inline-block;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.resume-btn:hover {
+  color: #00bfff;
+  text-shadow: 0 0 8px #00bfff;
+}
+
+
+
+/* 🍔 HAMBURGER MENU (MOBILE) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 5px;
+}
+
+.bar {
+  width: 26px;
+  height: 3px;
+  background-color: #00bfff;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+/* 📱 RESPONSIVE DESIGN */
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 10px 18px;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    flex-direction: column;
+    width: 100%;
+    background: rgba(10, 10, 20, 0.98);
+    text-align: center;
+    transition: left 0.4s ease;
+    padding: 20px 0;
+    gap: 20px;
+  }
+
+  .nav-links.active {
+    left: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links a {
+    font-size: 1.1rem;
+    padding: 10px 0;
+  }
+
+  .user-info {
+    flex-direction: column;
+    margin-top: 10px;
+  }
+}
+
+/* 🧱 FIX CONTENT OVERLAP */
+body {
+  margin: 0;
+  padding-top: 80px;
+  background-color: #050510;
+  color: white;
+  font-family: "Poppins", sans-serif;
+}

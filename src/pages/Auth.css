@@ -1,0 +1,267 @@
+/* 🌌 AUTH WRAPPER */
+.auth-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start; /* ✅ prevents cropping */
+  min-height: 100vh; /* allows flexible height */
+  background: radial-gradient(circle at top left, #0a0f1c, #000);
+  color: #fff;
+  overflow-y: auto; /* ✅ allows scroll if needed */
+  padding: 60px 20px; /* top + bottom breathing space */
+  box-sizing: border-box;
+}
+
+/* 🧱 AUTH BOX */
+.auth-box {
+  background: rgba(15, 20, 40, 0.85);
+  padding: 40px 30px 60px; /* ✅ extra bottom padding for messages */
+  border-radius: 20px;
+  box-shadow: 0 0 25px #00bfff;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  animation: fadeIn 0.6s ease;
+  box-sizing: border-box;
+}
+
+/* ✨ TITLE */
+.auth-title {
+  font-size: 1.8rem;
+  color: #00bfff;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px #00bfff;
+}
+
+/* 💬 DESCRIPTION */
+.auth-desc {
+  color: #b0b0b0;
+  margin-bottom: 25px;
+  font-size: 0.95rem;
+}
+
+/* 🧾 FORM */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.auth-form input {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid #00bfff;
+  color: #fff;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: 0.3s ease;
+}
+
+.auth-form input:focus {
+  outline: none;
+  box-shadow: 0 0 10px #00bfff;
+}
+
+/* 🚀 SUBMIT BUTTON */
+.auth-btn {
+  background: linear-gradient(90deg, #00bfff, #00ffff);
+  border: none;
+  color: #000;
+  font-weight: bold;
+  padding: 12px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.auth-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px #00ffff;
+}
+
+/* 🔁 SWITCH TEXT */
+.switch-text {
+  margin-top: 10px;
+  color: #ccc;
+}
+
+.switch-text span {
+  color: #00bfff;
+  cursor: pointer;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+/* ⚡ DIVIDER */
+.divider {
+  margin: 20px 0;
+  color: #aaa;
+  position: relative;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 40%;
+  height: 1px;
+  background: #333;
+}
+
+.divider::before {
+  left: 0;
+}
+
+.divider::after {
+  right: 0;
+}
+
+/* 🔵 GOOGLE BUTTON */
+.google-btn {
+  background: #fff;
+  color: #000;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: 0.3s;
+  width: 100%;
+}
+
+.google-btn:hover {
+  background: #00bfff;
+  color: #fff;
+}
+
+.google-icon {
+  width: 22px;
+  height: 22px;
+}
+
+/* 🧠 STATUS MESSAGES (FIXED VISIBILITY) */
+.status {
+  margin-top: 20px;
+  color: #00ffcc;
+  font-weight: 500;
+  text-shadow: 0 0 6px #00ffff;
+  line-height: 1.5;
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+/* ❌ ERROR MESSAGE */
+.status.error {
+  color: #ff4d4d;
+  text-shadow: none;
+}
+
+/* ✅ CAPTCHA STYLING FIX */
+.recaptcha-container {
+  display: flex;
+  justify-content: center;
+  margin: 20px 0;
+  transform: scale(0.95); /* slightly smaller to fit */
+  transform-origin: center;
+}
+/* ⚠️ Inline Password & Validation Messages */
+.password-error {
+  color: #ff4d4d;
+  font-size: 0.85rem;
+  margin-top: -6px;
+  margin-bottom: 8px;
+  text-align: left;
+  padding-left: 5px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Optional glowing fade-out effect when fixed */
+.password-error.fade-out {
+  animation: fadeOutGlow 0.8s ease-in-out forwards;
+}
+/* 👁️ Password toggle styling */
+.password-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 5px;
+}
+
+.password-wrapper input {
+  width: 100%;
+  padding-right: 45px;
+  box-sizing: border-box;
+}
+
+.toggle-password {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.toggle-password svg {
+  transition: all 0.3s ease;
+}
+
+.toggle-password:hover svg {
+  fill: #00ffff;
+  transform: scale(1.1);
+}
+
+/* Inline warning for password issues */
+.inline-warning {
+  color: #ff5555;
+  font-size: 0.85rem;
+  text-align: left;
+  margin-top: -8px;
+  margin-bottom: 10px;
+  padding-left: 4px;
+  text-shadow: none; /* remove glow */
+}
+
+
+@keyframes fadeOutGlow {
+  0% {
+    opacity: 1;
+    
+  }
+  100% {
+    opacity: 0;
+    
+  }
+}
+
+/* 🎞️ ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 📱 RESPONSIVE FIXES */
+@media (max-height: 700px) {
+  .auth-wrapper {
+    align-items: flex-start;
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+}

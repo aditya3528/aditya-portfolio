@@ -1,0 +1,40 @@
+.projects-container {
+  padding: 50px;
+  background: #0a0a0a;
+  color: #e0e0e0;
+  text-align: center;
+}
+
+.projects-title {
+  font-size: 2rem;
+  color: #00bfff;
+  margin-bottom: 30px;
+}
+
+.project-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px auto;
+  width: 80%;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.project-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 15px #00bfff;
+}
+
+.github-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #00bfff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.github-link:hover {
+  color: #fff;
+  text-shadow: 0 0 10px #00bfff;
+}
