@@ -1,6 +1,5 @@
 import React, { useEffect, useRef } from "react";
 import "./About.css";
-import profileImg from "../assets/profile.jpg"; // ✅ image inside src/assets/
 
 export default function About() {
   const aboutRef = useRef(null);
@@ -26,7 +25,7 @@ export default function About() {
       <h2>About Me</h2>
       <div className="about-container">
         <div className="about-img">
-          <img src={profileImg} alt="Aditya" />
+          <img src="/profile.jpg" alt="Aditya Pratap Singh" loading="lazy" />
         </div>
         <div className="about-text">
           <p>
